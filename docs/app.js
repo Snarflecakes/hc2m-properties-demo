@@ -267,7 +267,7 @@ if ('IntersectionObserver' in window) {
 const sceneLink = document.querySelector('#scene-link');
 if (sceneLink) {
   const scenes = [
-    ['coatbridge', 'Explore Coatbridge', 'areas/coatbridge/'],
+    ['landing-coatbridge', 'Explore Coatbridge', 'areas/coatbridge/'],
     ['villa', 'Tour Drumpellier Avenue', 'homes/drumpellier/'],
     ['sunnyside-office', 'Visit our Sunnyside office', 'contact.html#office']
   ];
@@ -397,4 +397,50 @@ if (wizard) {
   });
   wizard.hidden = false;
   displayStage(false);
+}
+
+for (const frame of document.querySelectorAll('.video-frame')) {
+  const video = frame.querySelector('video');
+  if (!video) continue;
+  const playButton = document.createElement('button');
+  playButton.type = 'button';
+  playButton.className = 'video-play';
+  const label = video.getAttribute('aria-label');
+  playButton.setAttribute('aria-label', label ? 'Play: ' + label : 'Play video');
+  playButton.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  frame.append(playButton);
+
+  const clearStatus = () => {
+    const existing = frame.nextElementSibling;
+    if (existing?.classList.contains('video-status')) existing.remove();
+  };
+  const showStatus = text => {
+    let note = frame.nextElementSibling;
+    if (!note?.classList.contains('video-status')) {
+      note = document.createElement('p');
+      note.className = 'video-status';
+      note.setAttribute('role', 'status');
+      frame.after(note);
+    }
+    note.textContent = text;
+  };
+
+  video.addEventListener('play', () => {
+    frame.classList.add('is-playing');
+    clearStatus();
+  });
+  video.addEventListener('playing', () => {
+    frame.classList.add('is-playing');
+    clearStatus();
+  });
+  video.addEventListener('pause', () => frame.classList.remove('is-playing'));
+  video.addEventListener('ended', () => frame.classList.remove('is-playing'));
+
+  playButton.addEventListener('click', async () => {
+    try {
+      await video.play();
+    } catch {
+      showStatus('This preview pane blocked video playback. Open the page in Chrome or Edge to watch.');
+    }
+  });
 }
