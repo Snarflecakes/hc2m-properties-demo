@@ -225,10 +225,13 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   const next = controls.querySelector('[data-carousel-next]');
 
   function updateControls() {
-    const maximum = track.scrollWidth - track.clientWidth;
+    const scrollWidth = track.scrollWidth;
+    const clientWidth = track.clientWidth;
+    const scrollLeft = track.scrollLeft;
+    const maximum = scrollWidth - clientWidth;
     controls.hidden = maximum <= 1;
-    previous.disabled = track.scrollLeft <= 1;
-    next.disabled = maximum - track.scrollLeft <= 1;
+    previous.disabled = scrollLeft <= 1;
+    next.disabled = maximum - scrollLeft <= 1;
   }
 
   function move(direction) {
@@ -249,7 +252,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     track.scrollLeft = 0;
     updateControls();
   });
-  updateControls();
+  requestAnimationFrame(updateControls);
 }
 
 // Content remains visible with JavaScript disabled or reduced motion enabled.
@@ -275,6 +278,8 @@ if (sceneLink) {
   for (const button of document.querySelectorAll('[data-scene]')) {
     button.addEventListener('click', () => {
       const [image, title, url] = scenes[Number(button.dataset.scene)];
+      sceneImage.removeAttribute('srcset');
+      sceneImage.removeAttribute('sizes');
       sceneImage.src = 'assets/' + image + '.webp';
       sceneLink.textContent = title;
       sceneLink.href = url;

@@ -471,6 +471,14 @@ main [id] { scroll-margin-top: 15px; }
   font-weight: 700;
   font-display: swap;
 }
+@font-face {
+  font-family: "Poppins Fallback";
+  src: local("Segoe UI"), local("Arial");
+  size-adjust: 112%;
+  ascent-override: 93%;
+  descent-override: 31%;
+  line-gap-override: 9%;
+}
 :root {
   --ink: #291b33;
   --blue: #592b78;
@@ -478,12 +486,12 @@ main [id] { scroll-margin-top: 15px; }
   --line: #e4dce9;
   --soft: #f5eff8;
   --sage: #eee2f6;
-  font-family: Poppins, "Segoe UI", sans-serif;
+  font-family: Poppins, "Poppins Fallback", "Segoe UI", sans-serif;
 }
 body, .site-header { background: #fff; }
 h2, .hero h1, .page-intro h1, .card h3, dialog h2, .local-card h3,
 .editorial h3, #empty h3, #success h3 {
-  font-family: Poppins, "Segoe UI", sans-serif;
+  font-family: Poppins, "Poppins Fallback", "Segoe UI", sans-serif;
   font-weight: 600;
   letter-spacing: -.045em;
   line-height: 1.13;
@@ -493,7 +501,7 @@ h2 { font-size: clamp(1.85rem, 3vw, 2.8rem); }
 .page-intro h1 { font-size: clamp(2.45rem, 5vw, 4.4rem); }
 .guide.tinted, .valuation-layout .formbox, .formbox { background: var(--soft); }
 .crumb, .guide-heading p, .guide-content p { color: var(--muted); }
-.guide-content h3 { font: 600 1.1rem/1.4 Poppins, "Segoe UI", sans-serif; }
+.guide-content h3 { font: 600 1.1rem/1.4 Poppins, "Poppins Fallback", "Segoe UI", sans-serif; }
 .overline.rule, .contact-line .icon, .local-card .local-places, .valuation-steps li::marker { color: var(--blue); }
 .rule:before { background: #9d78b9; }
 .guide-content a, .nav-group > summary:hover, .nav-group[open] > summary,
